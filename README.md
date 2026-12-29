@@ -41,7 +41,7 @@ python -m venv .venv
 
 Pages 只發布 site 目錄。index.html 提供介面，demo.js 使用本機關鍵字規則與瀏覽器 localStorage 模擬流程，無後端、無金鑰，不會發出真實維修通知。不同裝置的示範資料不共用。
 
-## 測試與協作
+## 測試與部署
 
 在安裝上述依賴後執行以下指令。測試在暫存資料庫執行，無須金鑰。
 
@@ -51,5 +51,5 @@ Pages 只發布 site 目錄。index.html 提供介面，demo.js 使用本機關�
 ```
 
 - tests/test_config.py 驗證緊急程度，tests/test_repairs.py 用 FakeAI 驗證新增、查詢與狀態更新，另以模擬客戶端驗證模型參數。
-- .github/workflows/ci.yml 在 PR 和 main 更新時執行 pytest。main 要求通過檢查並以 merge commit 合併，組長也適用。
+- .github/workflows/ci.yml 在 PR 和 main 更新時執行 pytest。main 要求通過檢查並以 merge commit 合併。
 - .github/workflows/pages.yml 在 main 更新後自動部署靜態示範版。

@@ -32,3 +32,25 @@ python -m venv .venv
 | app.py | 組合服務與 Gradio 三個操作頁籤 |
 | requirements.txt | 指定執行環境依賴版本 |
 | .gitignore | 排除金鑰、資料庫與本機暫存檔 |
+
+## 靜態網頁與自動部署
+
+[開啟 GitHub Pages 示範版](https://j10419.github.io/ai-dorm-repairs/)
+
+輸入「A棟走廊燈不亮」和「B棟浴室漏水」，觀察高緊急程度的報修單排在前面。按類別篩選，將一筆改成已完成，再嘗試改回待處理。
+
+Pages 只發布 site 目錄。index.html 提供介面，demo.js 使用本機關鍵字規則與瀏覽器 localStorage 模擬流程，無後端、無金鑰，不會發出真實維修通知。不同裝置的示範資料不共用。
+
+## 測試與協作
+
+在安裝上述依賴後執行以下指令。測試在暫存資料庫執行，無須金鑰。
+
+```powershell
+.\.venv\Scripts\python -m pip install pytest
+.\.venv\Scripts\python -m pytest -q
+```
+
+- tests/test_config.py 驗證緊急程度，tests/test_repairs.py 用 FakeAI 驗證新增、查詢與狀態更新，另以模擬客戶端驗證模型參數。
+- .github/workflows/ci.yml 在 PR 和 main 更新時執行 pytest。main 要求通過檢查並以 merge commit 合併，組長也適用。
+- .github/workflows/pages.yml 在 main 更新後自動部署靜態示範版。
+- 經老師同意採單人組。任務 4 的 [冷氣](https://github.com/J10419/ai-dorm-repairs/pull/5)、[門鎖](https://github.com/J10419/ai-dorm-repairs/pull/6)、[照明](https://github.com/J10419/ai-dorm-repairs/pull/7)、[熱水器](https://github.com/J10419/ai-dorm-repairs/pull/8) 四條分支都從 19f9574 分出，修改同一行。第一個 PR 合併後，後三條分支分別合入最新 main，手動保留雙方新增的類別。解決衝突的 commit 為 c7fc4df、1ff3b47、afcf4bc。

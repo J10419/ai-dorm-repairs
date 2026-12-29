@@ -9,6 +9,7 @@ from storage import Tickets
 def build_ui(repairs):
     with gr.Blocks(title="宿舍報修", analytics_enabled=False) as demo:
         gr.Markdown("# 宿舍報修")
+        gr.Markdown("請輸入棟別與問題，送出後記下單號，方便查詢或更新處理狀態。")
         with gr.Tab("新增報修"):
             description = gr.Textbox(label="報修內容", lines=3, placeholder="例如 B棟二樓的書桌搖晃")
             submit = gr.Button("送出報修", variant="primary")

@@ -21,7 +21,7 @@ class Repairs:
         if building == UNKNOWN:
             return "請說明在哪一棟（例如：A棟、B棟）。"
         number = self.tickets.add(description, category, priority, building, STATUSES[0])
-        return f"已建立報修單 {number} 號：{building}＋{category}（緊急程度：{priority}）。"
+        return f"已建立報修單 {number} 號：{building}＋{category}（緊急程度：{priority}）。維修人員將於 24 小時內聯絡。"
 
     def search(self, category=ALL):
         rows = self.tickets.fetch(None if category == ALL else category)

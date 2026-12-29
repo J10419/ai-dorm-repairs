@@ -1,0 +1,10 @@
+CATEGORIES = ("水電", "網路", "家具", "其他")
+PRIORITIES = ("高", "中", "低")
+BUILDINGS = ("A棟", "B棟", "C棟")
+STATUSES = ("待處理", "處理中", "已完成")
+ALL = "全部"
+UNKNOWN = "未知"
+LIMIT = 300
+MODEL = "openai/gpt-oss-20b"
+DATABASE = "repairs.db"
+HEADERS = ("單號", "描述", "類別", "緊急程度", "棟別", "狀態")

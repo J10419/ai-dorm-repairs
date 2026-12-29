@@ -53,4 +53,3 @@ Pages 只發布 site 目錄。index.html 提供介面，demo.js 使用本機關�
 - tests/test_config.py 驗證緊急程度，tests/test_repairs.py 用 FakeAI 驗證新增、查詢與狀態更新，另以模擬客戶端驗證模型參數。
 - .github/workflows/ci.yml 在 PR 和 main 更新時執行 pytest。main 要求通過檢查並以 merge commit 合併，組長也適用。
 - .github/workflows/pages.yml 在 main 更新後自動部署靜態示範版。
-- 經老師同意採單人組。任務 4 的 [冷氣](https://github.com/J10419/ai-dorm-repairs/pull/5)、[門鎖](https://github.com/J10419/ai-dorm-repairs/pull/6)、[照明](https://github.com/J10419/ai-dorm-repairs/pull/7)、[熱水器](https://github.com/J10419/ai-dorm-repairs/pull/8) 四條分支都從 19f9574 分出，修改同一行。第一個 PR 合併後，後三條分支分別合入最新 main，手動保留雙方新增的類別。解決衝突的 commit 為 c7fc4df、1ff3b47、afcf4bc。

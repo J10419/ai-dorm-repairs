@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宿舍報修｜校園生活服務</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#173d37;background:#f5f6ef;font:16px/1.6 system-ui,sans-serif}
+main,nav{width:min(1050px,92%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:22px 0;font-weight:700}a{color:inherit}
+header{background:#104b42;color:white;border-radius:22px;padding:32px 4%;position:relative;overflow:hidden}
+svg{width:32%;position:absolute;right:3%;bottom:0}
+h1{font-size:clamp(30px,5vw,48px);margin:0;letter-spacing:.07em}
+p{margin:6px 0}header p{max-width:64%;color:#def0dc}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin:18px 0}
+section{padding:24px;border:1px solid #dbe2d9;background:white;border-radius:18px}
+h2{margin:0 0 14px;font-size:21px}label{display:block;font-weight:600}
+textarea,button,select,input{font:inherit;border:1px solid #becfc6;padding:10px 13px;border-radius:10px;color:inherit;background:white}
+textarea{width:100%;resize:vertical;margin-top:6px;display:block}
+input,form select{width:100%;margin-top:6px}
+form .row label{flex:1;min-width:105px}
+button{font-weight:700;background:#126052;color:white;cursor:pointer;border:0;margin-top:14px}
+button:hover{background:#093f37}
+small,footer{color:#526b65}footer{padding:20px 0 40px}
+output{display:block;margin-top:8px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}
+td,th{padding:12px;border-bottom:1px solid #e6ebe5}
+td:nth-child(2){white-space:normal;overflow-wrap:anywhere;min-width:160px}
+th{background:#edf4ee;font-size:14px}
+td[data-p="高"]{color:#ad391c;font-weight:bold}
+#empty{text-align:center;padding:20px;color:#526b65}
+@media(max-width:720px){.grid{grid-template-columns:1fr}svg{display:none}header p{max-width:none}section{padding:16px}header{padding:22px}}
+</style>
+<nav><span>校園生活服務　/　住宿</span><a href="https://github.com/J10419/ai-dorm-repairs">GitHub ↗</a></nav>
+<main>
+<header>
+<h1>宿舍報修</h1>
+<p>寫下棟別和遇到的問題，送出後記下單號。</p>
+<p>靜態示範版使用關鍵字分類，資料只存於此瀏覽器，不會通知校方。</p>
+<svg viewBox="0 0 320 180" aria-hidden="true">
+<circle cx="230" cy="72" r="58" fill="#f9cf71"/>
+<path fill="#9bcdb2" d="M15 180V81l86-34v133M215 180V100h77v80"/>
+<path fill="#fff5d6" d="M80 180V35h116v145"/>
+<path stroke="#104b42" stroke-width="14" stroke-dasharray="16 13" d="M101 60h80M101 90h80M101 120h80M30 101h42M30 131h42M229 120h55M229 149h55"/>
+<path fill="#267765" d="M117 180v-36h44v36M196 35l22 20v125h-22"/>
+</svg>
+</header>
+<div class="grid">
+<section><h2>新增報修</h2>
+<form id="create"><label>報修內容<textarea id="desc" rows="3" placeholder="例如 A棟三樓走廊的燈不亮了"></textarea></label>
+<div class="row"><button>送出報修</button><small id="count">0 / 300 字</small></div>
+<output id="msg"></output></form></section>
+<section><h2>更新狀態</h2>
+<form id="edit"><div class="row"><label>單號<input type="number" id="num" min="1" required placeholder="例 1"></label>
+<label>處理狀態<select id="state"><option>待處理</option><option>處理中</option><option>已完成</option></select></label></div>
+<button>更新狀態</button><output id="feedback"></output></form></section>
+</div>
+<section><div class="row"><h2>查詢報修單</h2>
+<label>問題類別 <select id="category"><option>全部</option></select></label></div>
+<p><small>依緊急程度排序，同級按單號由小到大。</small></p>
+<div class="scroll"><table><thead><tr><th>單號</th><th>描述</th><th>類別</th><th>緊急程度</th><th>棟別</th><th>狀態</th></tr></thead><tbody></tbody></table></div>
+<p id="empty">目前沒有符合的報修單。</p></section>
+<footer>正式的 Gradio 版本使用 Groq 與 SQLite。請參閱 GitHub 的本機執行說明。</footer>
+</main>
+<script src="demo.js"></script>
+</html>
